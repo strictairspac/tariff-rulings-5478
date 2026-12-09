@@ -1,4 +1,4 @@
-from app import deltas, feedback, inventory, journal, observability, policies, release_checks, releases
+from app import deltas, feedback, inventory, journal, observability, policies, receipts, release_checks, releases
 from app.access import Actor
 from app.db import Store
 from app.domain.contracts import COMMANDS, DEMOS, OTHER_POLICY, POLICY, PROFILE, RECORDS
@@ -38,8 +38,14 @@ class CatalogService:
     def info(self, actor):
         actor.require("preview")
         with self.store.transaction() as db:
+            history = receipts.for_releases(db, releases.all_releases(db))
             return {"current": releases.active(db), "policies": policies.inventory(db),
-                    "releases": releases.all_releases(db), "input_high_water": inventory.change_number(db)}
+                    "releases": history, "input_high_water": inventory.change_number(db)}
+
+    def receipt(self, actor, generation):
+        actor.require("preview")
+        with self.store.transaction() as db:
+            return receipts.receipt(db, generation)
 
     def search(self, actor, query, observe=False):
         actor.require("search")

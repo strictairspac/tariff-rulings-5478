@@ -18,6 +18,8 @@ python3 -m app --actor demo-viewer --role viewer search examples/dirty-query.jso
 python3 -m app operate examples/operation.json --key sample-operation
 python3 -m app --actor demo-viewer --role viewer search examples/after-query.json
 python3 -m app deltas --limit 4
+python3 -m app releases
+python3 -m app receipt 1
 python3 -m unittest
 ```
 
@@ -61,6 +63,7 @@ app/                  Python 应用入口、命令和 HTTP 服务
   inventory.py        有序输入、软撤回与草稿快照
   postings.py         版本化倒排词项及增量更新
   releases.py         发布代次、校验与回滚
+  receipts.py         按变更日志回读每次换版的带出版本、中间稿与撤回回执
   release_checks.py   样例预演及校验签名
   search.py           请求读取固定代次并分发给领域引擎
   mutations.py        在同一事务内执行领域操作和重新发布
