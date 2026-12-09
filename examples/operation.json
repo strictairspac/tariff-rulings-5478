@@ -1,0 +1,9 @@
+{
+  "command": "retire_ruling",
+  "payload": {
+    "id": "NR-041B",
+    "revision": 2,
+    "on": "2026-09-03"
+  },
+  "expected_generation": 1
+}
